@@ -3,6 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+// Ao entrar na edição, descarte âncoras recebidas antes de o navegador rolar.
+if (location.hash) history.replaceState(history.state, '', location.href.split('#')[0]);
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+addEventListener('pageshow', () => {
+  if (!location.hash) window.scrollTo({top:0, left:0, behavior:'instant'});
+}, {once:true});
+</script>
 <meta name="description" content="Edição 026 do Briefing Geoeconômico Diário. Análises de geopolítica, economia e energia, com gráficos interativos.">
 <title>BGD | A fatura energética chega antes · Edição 026</title>
 <style>
@@ -394,7 +402,6 @@ document.querySelector('.hero .button').addEventListener('click', event => {
   event.preventDefault();
   revealArticle();
 });
-revealArticle();
 
 const progress = document.querySelector('.read-progress');
 let queued = false;
